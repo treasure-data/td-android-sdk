@@ -1,5 +1,10 @@
 # Change Log
 
+## Version 1.3.0
+_2026-12-02
+
+* Fix resetUniqId not updating cached uuid field in memory
+
 ## Version 1.2.0
 _2026-06-12_
 
