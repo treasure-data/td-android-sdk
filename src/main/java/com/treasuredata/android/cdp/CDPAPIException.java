@@ -23,7 +23,7 @@ public class CDPAPIException extends Exception {
 
     /**
      * @return Original "error" property from the responded error JSON from server,
-     * or null be null if the response body is not a JSON
+     * or null if the response body is not a JSON
      **/
     public String getError() {
         return error;
@@ -52,10 +52,10 @@ public class CDPAPIException extends Exception {
 
     /**
      * @param statusCode responded HTTP status code,
-     *                   but only be used of json doesn't contain a
+     *                   but only used if json doesn't contain a
      *                   "status" property.
      * @param json Error body response from CDP API,
-     *             the return exception wil prefer "status" property
+     *             the returned exception will prefer "status" property
      *             inside this result if it exists, otherwise use
      *             the provided status parameter.
      */

@@ -22,8 +22,8 @@ abstract class JSONFetchUserSegmentsResult extends FetchUserSegmentsResult {
     static FetchUserSegmentsResult createJSONResult(int status, String body) throws JSONException, IllegalArgumentException {
         Object json = new JSONTokener(body).nextValue();
         if (status != 200) {
-            // Immediate consider this is an error for non-200 status code,
-            // try to extract for "error" and "message" in the response body
+            // Immediately consider this an error for non-200 status code,
+            // try to extract "error" and "message" from the response body
             try {
                 return new JSONObjectFetchUserSegmentsResult(status, (JSONObject) json);
             } catch (ClassCastException e) {
@@ -36,7 +36,7 @@ abstract class JSONFetchUserSegmentsResult extends FetchUserSegmentsResult {
             return new JSONArrayFetchUserSegmentsResult(status, (JSONArray) json);
         } else {
             throw new IllegalArgumentException(
-                    "Expect either an JSON Object or Array while received: " +
+                    "Expect either a JSON Object or Array while received: " +
                             (json != null ? json.getClass() : "null"));
         }
     }
