@@ -86,7 +86,7 @@ public class CDPClientImpl implements CDPClient {
                         }
                     });
                 } else {
-                    // In any case where even mainLooper is null (using on an non-Android runtime?),
+                    // In any case where even mainLooper is null (using on a non-Android runtime?),
                     // just do the callback on this thread.
                     result.invoke(callback);
                 }
@@ -130,7 +130,7 @@ public class CDPClientImpl implements CDPClient {
                                 + "=" + URLEncoder.encode(param.getValue(), "UTF-8"));
             }
         } catch (UnsupportedEncodingException e) {
-            // Should not happen, unless we're being on an archaic platform
+            // Should not happen, unless we're on an archaic platform
             throw new RuntimeException(e);
         }
         return "?" + join("&", urlEncodedEntries);

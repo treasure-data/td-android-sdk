@@ -46,7 +46,7 @@ class ProfileImpl implements Profile {
 
     /**
      * Try to deserialize the provided json into a Profile object,
-     * absent properties will be leaved as null.
+     * absent properties will be left as null.
      */
     static ProfileImpl fromJSONObject(JSONObject profileJson) throws JSONException {
         List<String> segments = null;

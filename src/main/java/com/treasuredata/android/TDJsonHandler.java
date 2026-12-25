@@ -56,7 +56,7 @@ class TDJsonHandler implements KeenJsonHandler {
             try {
                 return json.mapFrom(reader);
             } catch (Exception e) {
-                Log.w(TAG, "This event can't be handled as a plain", e);
+                Log.w(TAG, "This event can't be handled as plain text", e);
                 return null;
             }
         }
@@ -76,11 +76,11 @@ class TDJsonHandler implements KeenJsonHandler {
                 byte[] decryptedBytes = decrypt(base64Encoder.decode(data));
                 return json.mapFrom(new String(decryptedBytes, UTF8));
             } catch (Exception e) {
-                Log.w(TAG, "Decryption failed. Trying to handle this event as a plain", e);
+                Log.w(TAG, "Decryption failed. Trying to handle this event as plain text", e);
                 try {
                     return json.mapFrom(data);
                 } catch (Exception ee) {
-                    Log.w(TAG, "This event can't be handled as a plain", ee);
+                    Log.w(TAG, "This event can't be handled as plain text", ee);
                     return null;
                 }
             }
@@ -114,7 +114,7 @@ class TDJsonHandler implements KeenJsonHandler {
                 String base64 = base64Encoder.encode(encryptedBytes);
                 writer.write(base64);
             } catch (Exception e) {
-                Log.w(TAG, "Encryption failed. Storing this event as a plain", e);
+                Log.w(TAG, "Encryption failed. Storing this event as plain text", e);
                 secretKeySpec = null;
                 writer.append(json.asString(value));
             }
